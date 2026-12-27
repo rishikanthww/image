@@ -40,22 +40,23 @@
 
 <div class="container">
     <h1 class="text-center">Update Image Details</h1>
-    <form action="${pageContext.request.contextPath}/processadd" method="post" enctype="multipart/form-data">
+    <form action="${pageContext.request.contextPath}/processupdate" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="${image.id}">
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
-            <input type="text" class="form-control" id="username" name="description" value=${image.description }  required>
+            <input type="text" class="form-control" id="username" name="description" value="${image.description}" required>
         </div>
         <div class="mb-3">
             <label for="location" class="form-label">Location</label>
-            <input type="text" class="form-control" id="location" name="location" value=${image.location } required>
+            <input type="text" class="form-control" id="location" name="location" value="${image.location}" required>
         </div>
         <div class="mb-3">
             <label for="dob" class="form-label">Date of Capture</label>
-            <input type="date" class="form-control" id="dob" name="date" value=${image.date }" required>
+            <input type="date" class="form-control" id="dob" name="date" value="${image.date}" required>
         </div>
         <div class="mb-3">
-		  <label for="formFile" class="form-label">Default file input example</label>
-		  <input class="form-control" type="file" id="formFile" name="image" value=${image.image }>
+		  <label for="formFile" class="form-label">Replace image file (optional)</label>
+		  <input class="form-control" type="file" id="formFile" name="image" accept="image/*">
 		</div>
         
 	<button onclick="return confirmUpdate()" type="submit" class="btn btn-primary" style="display: block; margin: 0 auto;">Update</button>

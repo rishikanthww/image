@@ -61,7 +61,7 @@
 
                                     <td>
                                        <c:if test="${not empty imageDataList[loop.index]}">
-                                            <img src="data:video/mp4;base64,${imageDataList[loop.index]}" width="100px" height="100px" />
+                                            <img src="data:image/jpeg;base64,${imageDataList[loop.index]}" width="100px" height="100px" alt="${image.description}" />
                                         </c:if>
 
                                     </td>

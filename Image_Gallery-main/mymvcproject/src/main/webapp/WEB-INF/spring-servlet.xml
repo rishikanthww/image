@@ -15,6 +15,7 @@
        ">
 
     <tx:annotation-driven />
+    <context:property-placeholder />
 
     <context:component-scan base-package="mymvcproject"/>
 
@@ -26,9 +27,9 @@
     <!-- data source -->
     <bean class="org.springframework.jdbc.datasource.DriverManagerDataSource" name="ds">
         <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
-        <property name="url" value="jdbc:mysql://localhost:3306/mvc" />
-        <property name="username" value="root" />
-        <property name="password" value="Sivateja@098" />
+        <property name="url" value="${DB_URL:jdbc:mysql://localhost:3306/mvc}" />
+        <property name="username" value="${DB_USERNAME:root}" />
+        <property name="password" value="${DB_PASSWORD:}" />
     </bean>
 
     <!-- LocalSessionFactoryBean -->

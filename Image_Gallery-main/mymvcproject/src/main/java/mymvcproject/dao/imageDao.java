@@ -30,6 +30,11 @@ public class imageDao {
 		Image image=this.hibernateTemplate.get(Image.class,id);
 		this.hibernateTemplate.delete(image);
 	}
+
+	@Transactional
+	public void update(Image image) {
+		this.hibernateTemplate.update(image);
+	}
 	
 	public Image get(int id) {
 		return this.hibernateTemplate.get(Image.class, id);
